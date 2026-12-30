@@ -1,0 +1,5 @@
+{{template "header" .}}
+<div class="section-header page-actions"><h1 class="sr-only">QR codes</h1><span>{{.Overview.Total}} saved QR codes</span><a class="button" href="/qr/new">Create QR code <span aria-hidden="true">+</span></a></div>
+<section class="panel">{{if .Overview.Codes}}{{template "code-list" .Overview.Codes}}{{else}}<p class="empty">No saved QR codes yet.</p>{{end}}</section>
+<nav class="pagination" aria-label="QR code pages"><a href="/qr">Newest codes</a>{{if .Overview.Next}}<a class="button secondary" href="/qr/page/{{.Overview.Next}}">Older codes →</a>{{end}}</nav>
+{{template "footer" .}}

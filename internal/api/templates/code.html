@@ -1,0 +1,3 @@
+{{template "header" .}}
+<section class="panel"><h1>QR code</h1><p class="destination">{{.Code.URL}}</p><p class="muted">Saved {{.Code.CreatedAt.Format "02 Jan 2006 · 15:04 UTC"}}</p><img class="qr-image" src="{{.Preview}}" alt="QR code for the destination shown above"><form method="post" action="/qr/{{.Code.ID}}/download" class="actions"><input type="hidden" name="csrf" value="{{.CSRF}}"><button type="submit" name="format" value="png">Download PNG</button><button type="submit" name="format" value="svg" class="secondary">Download SVG</button></form></section>
+{{template "footer" .}}

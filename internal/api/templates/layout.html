@@ -1,0 +1,11 @@
+{{define "header"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{.Title}} · Lure</title><link rel="stylesheet" href="/assets/app.css"><script src="/assets/dashboard.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/"><img src="/assets/blacksight.svg" width="120" height="26" alt="Blacksight"><span>Lure</span></a><span class="badge">Self-hosted</span>
+<div class="header-actions"><a href="/help" id="help-link" {{if eq .Active "help"}}aria-current="page"{{end}}>Help</a>{{if .SignedIn}}<form action="/logout" method="post" class="logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="text-button" type="submit">Log out</button></form>{{else}}<a href="/login">Log in</a>{{end}}</div></header>
+<main id="main" {{if and (not .SignedIn) (not .Wide)}}class="login-main"{{end}}>
+{{if .SignedIn}}<nav class="workspace-nav" aria-label="Workspace"><a href="/dashboard" {{if eq .Active "dashboard"}}aria-current="page"{{end}}>Dashboard</a><a href="/campaigns" {{if eq .Active "campaigns"}}aria-current="page"{{end}}>Campaigns</a><a href="/groups" {{if eq .Active "groups"}}aria-current="page"{{end}}>Recipients</a><a href="/email-templates" {{if eq .Active "email-templates"}}aria-current="page"{{end}}>Email templates</a><a href="/landing-pages" {{if eq .Active "landing-pages"}}aria-current="page"{{end}}>Landing pages</a><a href="/sending-profiles" {{if eq .Active "sending-profiles"}}aria-current="page"{{end}}>Sending profiles</a><a href="/mailbox" {{if eq .Active "mailbox"}}aria-current="page"{{end}}>Local mailbox</a><a href="/qr" {{if eq .Active "codes"}}aria-current="page"{{end}}>QR codes</a></nav>{{end}}
+{{if .Error}}<div class="notice" role="alert">{{.Error}}</div>{{end}}
+{{end}}
+{{define "footer"}}<footer><span>Blacksight Lure</span><span>{{.Version}}</span></footer></main></body></html>{{end}}
+{{define "code-list"}}<ul class="code-list">{{range .}}<li><a href="/qr/{{.ID}}"><span class="destination">{{.URL}}</span><time datetime="{{.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.CreatedAt.Format "02 Jan 2006 · 15:04 UTC"}}</time><span aria-hidden="true">→</span></a></li>{{end}}</ul>{{end}}

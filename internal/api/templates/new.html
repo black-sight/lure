@@ -1,0 +1,3 @@
+{{template "header" .}}
+<section class="panel"><h1>Create QR code</h1><form method="post" action="/qr" autocomplete="off"><input type="hidden" name="csrf" value="{{.CSRF}}"><label for="destination">Destination URL</label><div class="form-row"><input id="destination" type="url" name="url" placeholder="https://example.com" maxlength="1024" spellcheck="false" required autofocus><button type="submit">Create QR code</button></div><p class="muted">Saved in your local library. The code opens this exact address when scanned.</p></form></section>
+{{template "footer" .}}

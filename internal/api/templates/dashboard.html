@@ -1,0 +1,12 @@
+{{template "header" .}}
+<h1 class="sr-only">Dashboard</h1>
+<div id="dashboard-overview">{{template "dashboard-overview" .}}</div>
+<p id="activity-status" class="muted" role="status" hidden>Updates every 15 seconds</p>
+{{template "footer" .}}
+{{define "dashboard-overview"}}
+<div class="section-header page-actions"><span>Campaign overview</span><a class="button" href="/campaigns/new">Create campaign +</a></div><div class="stats-grid"><section class="panel"><span class="muted">Active campaigns</span><strong class="stat">{{.CampaignStats.Running}}</strong></section><section class="panel"><span class="muted">Drafts</span><strong class="stat">{{.CampaignStats.Drafts}}</strong></section><section class="panel"><span class="muted">Paused</span><strong class="stat">{{.CampaignStats.Paused}}</strong></section><section class="panel"><span class="muted">Emails sent</span><strong class="stat">{{.CampaignStats.Totals.Sent}}</strong></section><section class="panel"><span class="muted">Visited / entered / reported</span><strong class="stat compact-stat">{{.CampaignStats.Totals.Viewed}} / {{.CampaignStats.Totals.Entered}} / {{.CampaignStats.Totals.Reported}}</strong></section></div>
+{{if .CampaignStats.Recent}}{{template "campaign-list" .CampaignStats.Recent}}{{else}}<section class="panel"><h2>No campaigns yet</h2><p>Add a recipient group and create your first email or QR campaign.</p><a href="/groups/new">Add recipients →</a> · <a href="/help#first-campaign">First campaign walkthrough →</a></section>{{end}}
+<section class="panel summary" aria-label="QR library overview"><div><span class="muted">Saved QR codes</span><strong class="stat" id="saved-count">{{.Overview.Total}}</strong><p class="muted">Destinations saved in your local database.</p></div><a class="button" href="/qr/new">Create QR code <span aria-hidden="true">+</span></a></section>
+<section class="panel"><div class="section-header"><h2>Recent QR codes</h2>{{if .Overview.Codes}}<a href="/qr">View all</a>{{end}}</div>
+{{if .Overview.Codes}}{{template "code-list" .Overview.Codes}}{{else}}<p class="empty">No saved QR codes yet. Create your first code to see it here.</p>{{end}}</section>
+{{end}}

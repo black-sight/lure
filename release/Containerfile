@@ -1,0 +1,9 @@
+FROM scratch
+COPY lure /usr/local/bin/lure
+COPY LICENSE /licenses/LICENSE
+COPY licenses/ /licenses/notices/
+ENV XDG_CONFIG_HOME=/data
+WORKDIR /data
+USER 65532:65532
+ENTRYPOINT ["/usr/local/bin/lure"]
+CMD ["--help"]

@@ -1,0 +1,11 @@
+# Root build outputs only. Keep cmd/lure/ visible to Git.
+/lure
+/lure.exe
+/bin/
+lure.db
+lure.db-wal
+lure.db-shm
+*.pdf
+configs/lure.yaml
+dist/
+.env

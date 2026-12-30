@@ -1,0 +1,9 @@
+{{template "header" .}}
+<div class="section-header page-actions"><h1 class="compact-title">Help &amp; getting started</h1><a class="button secondary" href="#first-campaign">First campaign walkthrough</a></div>
+<p>Set up Lure, run a small test and learn how to manage your campaigns.</p>
+{{if .SignedIn}}<section class="panel help-checklist" id="setup-checklist"><div class="section-header"><h2>Your setup</h2><a href="/help">Refresh checks</a></div><p class="muted">Checks read saved configuration. SMTP delivery and public reachability need your own test.</p><ul class="resource-list">{{range .Help.Checks}}<li id="check-{{.ID}}"><div><a href="{{.URL}}"><strong>{{.Title}}</strong></a><p class="muted">{{.Detail}}</p></div><span class="badge">{{.Status}}</span></li>{{end}}</ul></section>{{else}}<p class="notice"><a href="/login">Log in</a> to see your installation's setup checklist. You can read the whole manual below.</p>{{end}}
+<div class="help-layout"><aside class="panel help-index"><h2>Manual</h2><nav aria-label="Help topics">{{range .Help.Articles}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</nav></aside><div class="help-content">
+<div id="help-search" class="panel" hidden><label for="help-query">Search the manual</label><div class="form-row"><input type="search" id="help-query" maxlength="100" placeholder="SMTP, CSV, landing pages…" aria-controls="help-articles"><button type="button" class="secondary" id="help-clear">Clear</button></div><p id="help-search-status" class="muted" role="status" aria-live="polite"></p></div>
+<div id="help-articles">{{range .Help.Articles}}<article id="{{.ID}}" class="panel help-topic"><h2>{{.Title}}</h2>{{range .Steps}}<p>{{.}}</p>{{end}}{{if .Code}}<pre><code>{{.Code}}</code></pre>{{end}}{{if .URL}}<a class="help-action" href="{{.URL}}">{{.Link}} →</a>{{end}}</article>{{end}}</div>
+</div></div>
+{{template "footer" .}}
